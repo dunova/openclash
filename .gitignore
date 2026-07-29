@@ -1,0 +1,11 @@
+.secrets/
+.tmp/
+.wrangler/
+node_modules/
+logs/
+router_backups/
+benchmarks/
+hk_vps_credentials.json
+valid_cf_nodes.json
+codex-rt-auth.json
+*.img.gz

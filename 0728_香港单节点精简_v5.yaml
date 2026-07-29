@@ -1,0 +1,1187 @@
+port: 7890
+socks-port: 7891
+allow-lan: true
+bind-address: '*'
+mode: rule
+log-level: warning
+ipv6: false
+geodata-mode: true
+global-client-fingerprint: chrome
+geodata-loader: standard
+profile:
+  store-selected: true
+  store-fake-ip: true
+unified-delay: true
+tcp-concurrent: true
+external-controller: 0.0.0.0:9090
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  override-destination: true
+  sniff:
+    QUIC:
+      ports:
+        - 443
+    TLS:
+      ports:
+        - 443
+        - 8443
+    HTTP:
+      ports:
+        - 80
+        - 8080-8880
+  force-domain:
+    - +.netflix.com
+    - +.nflxvideo.net
+    - +.amazonaws.com
+    - +.media.dssott.com
+  skip-domain:
+    - Mijia Cloud
+    - dlg.io.mi.com
+    - +.oray.com
+    - +.sunlogin.net
+    - +.push.apple.com
+    - +.cm.steampowered.com
+    - +.steamserver.net
+    - +.steamcontent.com
+  parse-pure-ip: true
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  respect-rules: true
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
+  cache-algorithm: arc
+  use-hosts: true
+  use-system-hosts: true
+  listen: 0.0.0.0:7874
+  ipv6: false
+  default-nameserver:
+    - 223.5.5.5
+    - 223.6.6.6
+  nameserver:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+  direct-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
+  nameserver-policy:
+    geosite:cn:
+      - https://223.5.5.5/dns-query
+      - https://223.6.6.6/dns-query
+    +.linuxdo.org:
+      - https://223.5.5.5/dns-query
+    +.pool.ntp.org:
+      - https://223.5.5.5/dns-query
+    time.apple.com:
+      - https://223.5.5.5/dns-query
+    time.euro.apple.com:
+      - https://223.5.5.5/dns-query
+    time.asia.apple.com:
+      - https://223.5.5.5/dns-query
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - '*.arpa'
+    - time.*.com
+    - time.*.apple.com
+    - ntp.*.com
+    - +.pool.ntp.org
+    - +.localhost
+    - +.local
+    - +.metaquotes.net
+    - +.mql5.com
+    - +.metatrader5.com
+    - +.exness.com
+    - +.exness.link
+    - +.linuxdo.org
+    - +.cm.steampowered.com
+    - +.steamserver.net
+    - +.steamcontent.com
+    - +.steamusercontent.com
+    - +.valvesoftware.com
+    - geosite:cn
+proxies:
+  - name: HK-Reality
+    type: vless
+    server: hk.880199.xyz
+    port: 443
+    uuid: 084fd79a-44a8-4e1c-9eaf-6c8c0f68fa82
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: itunes.apple.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: yLlodcf3xm60Hj_E7O42yaOCIrnrM_IFQyeS8wvJ024
+      short-id: 0221db2d81e14cda
+  - name: HK-AnyTLS
+    type: anytls
+    server: hk.880199.xyz
+    port: 8443
+    password: 41165789ce70103f7df3d405fdc31a18cbc6602798febb80
+    client-fingerprint: chrome
+    udp: true
+    sni: hk.880199.xyz
+    alpn:
+      - h2
+      - http/1.1
+  - name: HK-HY2
+    type: hysteria2
+    server: hk.880199.xyz
+    port: 4443
+    password: 084fd79a-44a8-4e1c-9eaf-6c8c0f68fa82
+    sni: hk.880199.xyz
+    alpn:
+      - h3
+    obfs: salamander
+    obfs-password: 515a38ae9daef6c0a7057312602134d8
+  - name: HK-HY2-住宅
+    type: http
+    server: 72.1.180.98
+    port: 5992
+    username: nxdeaqyl
+    password: z215j2ysvb0h
+    dialer-proxy: HK-HY2
+  - name: HK-Reality-住宅
+    type: http
+    server: 72.1.180.98
+    port: 5992
+    username: nxdeaqyl
+    password: z215j2ysvb0h
+    dialer-proxy: HK-Reality
+  - name: HK-AnyTLS-住宅
+    type: http
+    server: 72.1.180.98
+    port: 5992
+    username: nxdeaqyl
+    password: z215j2ysvb0h
+    dialer-proxy: HK-AnyTLS
+  - name: Cloudflare优选-美国住宅
+    type: http
+    server: 72.1.180.98
+    port: 5992
+    username: nxdeaqyl
+    password: z215j2ysvb0h
+    dialer-proxy: ☁️ Cloudflare
+  - name: ET2-GB-01 186ms
+    server: 104.18.31.167
+    port: 2096
+    type: vless
+    uuid: 86c50e3a-5b87-49dd-bd20-03c7f2735e40
+    tls: true
+    skip-cert-verify: false
+    servername: et.550110.xyz
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: et.550110.xyz
+    ech-opts:
+      enable: true
+      query-server-name: cloudflare-ech.com
+  - name: VM-HK-优选-03 172.66.1.42 114ms
+    type: vless
+    server: 172.66.1.42
+    port: 443
+    uuid: 86c50e3a-5b87-49dd-bd20-03c7f2735e40
+    network: ws
+    tls: true
+    udp: true
+    skip-cert-verify: false
+    servername: et.550110.xyz
+    client-fingerprint: chrome
+    ws-opts:
+      path: /
+      headers:
+        Host: et.550110.xyz
+    ech-opts:
+      enable: true
+      query-server-name: cloudflare-ech.com
+  - name: VM-HK-优选-06 172.66.0.124 152ms
+    type: vless
+    server: 172.66.0.124
+    port: 443
+    uuid: 86c50e3a-5b87-49dd-bd20-03c7f2735e40
+    network: ws
+    tls: true
+    udp: true
+    skip-cert-verify: false
+    servername: et.550110.xyz
+    client-fingerprint: chrome
+    ws-opts:
+      path: /
+      headers:
+        Host: et.550110.xyz
+    ech-opts:
+      enable: true
+      query-server-name: cloudflare-ech.com
+  - name: HKG-8443-01 104ms 13.47M
+    server: 104.25.247.103
+    port: 8443
+    type: vless
+    uuid: 86c50e3a-5b87-49dd-bd20-03c7f2735e40
+    tls: true
+    skip-cert-verify: false
+    servername: et.550110.xyz
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: et.550110.xyz
+    ech-opts:
+      enable: true
+      query-server-name: cloudflare-ech.com
+  - name: HKG-2053-02 105ms 9.08M
+    server: 104.25.250.119
+    port: 2053
+    type: vless
+    uuid: 86c50e3a-5b87-49dd-bd20-03c7f2735e40
+    tls: true
+    skip-cert-verify: false
+    servername: et.550110.xyz
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: et.550110.xyz
+    ech-opts:
+      enable: true
+      query-server-name: cloudflare-ech.com
+  - name: HKG-2096-02 107ms 8.73M
+    server: 104.25.240.30
+    port: 2096
+    type: vless
+    uuid: 86c50e3a-5b87-49dd-bd20-03c7f2735e40
+    tls: true
+    skip-cert-verify: false
+    servername: et.550110.xyz
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: et.550110.xyz
+    ech-opts:
+      enable: true
+      query-server-name: cloudflare-ech.com
+  - name: HKG-2083-01 105ms 8.62M
+    server: 104.25.248.23
+    port: 2083
+    type: vless
+    uuid: 86c50e3a-5b87-49dd-bd20-03c7f2735e40
+    tls: true
+    skip-cert-verify: false
+    servername: et.550110.xyz
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: et.550110.xyz
+    ech-opts:
+      enable: true
+      query-server-name: cloudflare-ech.com
+proxy-groups:
+  - name: ⚡ 极速
+    type: select
+    proxies:
+      - DIRECT
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - ☁️ Cloudflare
+  - name: 🤖 智能
+    type: select
+    proxies:
+      - 🇺🇸 美国
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - ☁️ Cloudflare
+  - name: 🔎 Google
+    type: select
+    proxies:
+      - 🇺🇸 美国
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - ☁️ Cloudflare
+  - name: 🔴 YouTube
+    type: select
+    proxies:
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - ☁️ Cloudflare
+      - 🇺🇸 美国
+  - name: 𝕏 X
+    type: select
+    proxies:
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - 🇺🇸 美国
+      - ☁️ Cloudflare
+  - name: 📱 媒体
+    type: select
+    proxies:
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - ☁️ Cloudflare
+      - 🇺🇸 美国
+  - name: 📈 美股交易
+    type: select
+    proxies:
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - 🇺🇸 美国
+      - ☁️ Cloudflare
+  - name: 🪙 币圈交易
+    type: select
+    proxies:
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - 🇺🇸 美国
+      - ☁️ Cloudflare
+  - name: 🎯 Polymarket
+    type: select
+    proxies:
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - 🇺🇸 美国
+      - ☁️ Cloudflare
+  - name: 🎬 影音
+    type: select
+    proxies:
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - ☁️ Cloudflare
+      - 🇺🇸 美国
+  - name: 🐙 GitHub
+    type: select
+    proxies:
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - ☁️ Cloudflare
+  - name: 🧪 测速
+    type: select
+    proxies:
+      - DIRECT
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - 🇺🇸 美国
+      - ☁️ Cloudflare
+  - name: ☁️ Cloudflare
+    type: url-test
+    proxies:
+      - ET2-GB-01 186ms
+      - VM-HK-优选-03 172.66.1.42 114ms
+      - VM-HK-优选-06 172.66.0.124 152ms
+      - HKG-8443-01 104ms 13.47M
+      - HKG-2053-02 105ms 9.08M
+      - HKG-2096-02 107ms 8.73M
+      - HKG-2083-01 105ms 8.62M
+    url: https://cp.cloudflare.com/generate_204
+    interval: 180
+    lazy: false
+    tolerance: 50
+    expected-status: '204'
+  - name: 🇭🇰 香港
+    type: fallback
+    proxies:
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+    url: https://cp.cloudflare.com/generate_204
+    interval: 180
+    lazy: false
+    expected-status: '204'
+  - name: 🇺🇸 美国
+    type: url-test
+    proxies:
+      - HK-AnyTLS-住宅
+      - HK-HY2-住宅
+      - HK-Reality-住宅
+      - Cloudflare优选-美国住宅
+    url: https://cp.cloudflare.com/generate_204
+    interval: 180
+    tolerance: 50
+    expected-status: '204'
+  - name: 🌍 全球
+    type: select
+    proxies:
+      - DIRECT
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+      - ☁️ Cloudflare
+      - 🇺🇸 美国
+  - name: 🎮 Steam商店
+    type: select
+    proxies:
+      - DIRECT
+      - 🇭🇰 香港
+      - ☁️ Cloudflare
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+  - name: 🎮 Steam下载
+    type: select
+    proxies:
+      - DIRECT
+      - 🇭🇰 香港
+      - HK-HY2
+      - HK-Reality
+      - HK-AnyTLS
+rules:
+  # === 私有地址/局域网 - 最高优先级 ===
+  - DOMAIN-SUFFIX,localhost,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT
+  - IP-CIDR,::1/128,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT
+  - IP-CIDR,10.0.0.0/8,DIRECT
+  - IP-CIDR,172.16.0.0/12,DIRECT
+  # === Steam 云存档/下载 CDN - 强制 DIRECT（绝对不能走代理）===
+  - DOMAIN,steamcloud-a.akamaihd.net,DIRECT
+  - DOMAIN,steamcdn-a.akamaihd.net,DIRECT
+  - DOMAIN,steambroadcast.akamaized.net,DIRECT
+  - DOMAIN-SUFFIX,cm.steampowered.com,🎮 Steam下载
+  - DOMAIN-SUFFIX,steamserver.net,🎮 Steam下载
+  - DOMAIN-SUFFIX,steamcontent.com,🎮 Steam下载
+  - DOMAIN-SUFFIX,steamusercontent.com,🎮 Steam下载
+  - DOMAIN-SUFFIX,valvesoftware.com,🎮 Steam下载
+  - DOMAIN-SUFFIX,steamchina.com,🎮 Steam下载
+  - DOMAIN-KEYWORD,steamcontent,🎮 Steam下载
+  - DOMAIN-KEYWORD,steamcdn,🎮 Steam下载
+  # === Steam Valve IP 段 - DIRECT ===
+  - IP-CIDR,45.121.184.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,103.10.124.0/23,🎮 Steam下载,no-resolve
+  - IP-CIDR,103.28.54.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,146.66.152.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,146.66.155.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.224.0/22,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.228.0/23,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.230.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.232.0/23,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.234.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.236.0/22,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.240.0/23,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.244.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.246.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.248.0/22,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.252.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,155.133.254.0/23,🎮 Steam下载,no-resolve
+  - IP-CIDR,162.254.192.0/21,🎮 Steam下载,no-resolve
+  - IP-CIDR,185.25.182.0/23,🎮 Steam下载,no-resolve
+  - IP-CIDR,192.69.96.0/22,🎮 Steam下载,no-resolve
+  - IP-CIDR,205.196.6.0/24,🎮 Steam下载,no-resolve
+  - IP-CIDR,208.64.200.0/22,🎮 Steam下载,no-resolve
+  - IP-CIDR,208.78.164.0/22,🎮 Steam下载,no-resolve
+  # === Steam 商店/社区/聊天 ===
+  - DOMAIN-SUFFIX,steampowered.com,🎮 Steam商店
+  - DOMAIN-SUFFIX,steamcommunity.com,🎮 Steam商店
+  - DOMAIN-SUFFIX,steamstatic.com,🎮 Steam商店
+  - DOMAIN-SUFFIX,steam-chat.com,🎮 Steam商店
+  - DOMAIN-SUFFIX,steamgames.com,🎮 Steam商店
+  - DOMAIN-SUFFIX,steamstat.us,🎮 Steam商店
+  - DOMAIN-SUFFIX,youtube.com,🔴 YouTube
+  - DOMAIN-SUFFIX,youtu.be,🔴 YouTube
+  - DOMAIN-SUFFIX,googlevideo.com,🔴 YouTube
+  - DOMAIN-KEYWORD,youtube,🔴 YouTube
+  - GEOSITE,youtube,🔴 YouTube
+  - DOMAIN-SUFFIX,gamer.com.tw,🎬 影音
+  - DOMAIN-SUFFIX,bahamut.com.tw,🎬 影音
+  - DOMAIN-SUFFIX,hinet.net,🎬 影音
+  - DOMAIN-SUFFIX,bilibili.tv,🎬 影音
+  - DOMAIN,invite.linuxdo.org,DIRECT
+  - DOMAIN-SUFFIX,linuxdo.org,DIRECT
+  - DOMAIN-SUFFIX,linux.do,🤖 智能
+  - DOMAIN-SUFFIX,ldstatic.com,🤖 智能
+  - AND,((NETWORK,UDP),(DST-PORT,443),(GEOIP,CN,no-resolve)),DIRECT
+  # Steam QUIC/HTTP3 放行 - 不能被下面的 REJECT 误杀
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,steampowered.com)),🎮 Steam商店
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,steamcontent.com)),🎮 Steam下载
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,steamserver.net)),🎮 Steam下载
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,valvesoftware.com)),🎮 Steam下载
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,steamcommunity.com)),🎮 Steam商店
+  # Steam Akamai CDN QUIC 放行 - 云存档和下载必须放行
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,steamcloud-a.akamaihd.net)),DIRECT
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,steamcdn-a.akamaihd.net)),DIRECT
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,steambroadcast.akamaized.net)),DIRECT
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,polymarket.com)),🎯 Polymarket
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,polymarket.dev)),🎯 Polymarket
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,polymarket.sh)),🎯 Polymarket
+  # YouTube QUIC 放行
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,youtube.com)),🔴 YouTube
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,googlevideo.com)),🔴 YouTube
+  - AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,googleapis.com)),🔎 Google
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  - DOMAIN,challenges.cloudflare.com,📈 美股交易
+  - DOMAIN-SUFFIX,cloudflareinsights.com,📈 美股交易
+  - DOMAIN-SUFFIX,nel.cloudflare.com,📈 美股交易
+  - DOMAIN,www.google.com,🔎 Google
+  - DOMAIN,www.gstatic.com,🔎 Google
+  - DOMAIN,ssl.gstatic.com,🔎 Google
+  - DOMAIN-SUFFIX,recaptcha.net,📈 美股交易
+  - DOMAIN-SUFFIX,tradingview-widget.com,📈 美股交易
+  - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+  - DOMAIN-SUFFIX,wechat.com,DIRECT
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+  - DOMAIN-SUFFIX,qpic.cn,DIRECT
+  - DOMAIN-SUFFIX,gtimg.com,DIRECT
+  - DOMAIN-SUFFIX,myqcloud.com,DIRECT
+  - DOMAIN-SUFFIX,cn.pool.ntp.org,DIRECT
+  - DOMAIN-SUFFIX,pool.ntp.org,DIRECT
+  - DOMAIN-SUFFIX,time.apple.com,DIRECT
+  - DOMAIN-KEYWORD,mozilla1,REJECT
+  - DOMAIN-SUFFIX,meituan88.com,REJECT
+  - DOMAIN-SUFFIX,ip.sb,DIRECT
+  - DOMAIN-SUFFIX,ipapi.co,DIRECT
+  - DOMAIN-SUFFIX,ipcheck.ing,DIRECT
+  - DOMAIN-SUFFIX,speedtest.net,🧪 测速
+  - DOMAIN-SUFFIX,fast.com,🧪 测速
+  - DOMAIN-SUFFIX,speed.cloudflare.com,🧪 测速
+  - DOMAIN-SUFFIX,librespeed.org,🧪 测速
+  - DOMAIN-SUFFIX,nperf.com,🧪 测速
+  - DOMAIN-SUFFIX,speedof.me,🧪 测速
+  - DOMAIN-SUFFIX,measurement-kit.com,🧪 测速
+  - DOMAIN-SUFFIX,deepseek.com,DIRECT
+  - DOMAIN-SUFFIX,deepseek.ai,DIRECT
+  - DOMAIN-SUFFIX,kimi.com,DIRECT
+  - DOMAIN-SUFFIX,moonshot.cn,DIRECT
+  - DOMAIN-SUFFIX,doubao.com,DIRECT
+  - DOMAIN-SUFFIX,doubao.com.cn,DIRECT
+  - DOMAIN-SUFFIX,coze.cn,DIRECT
+  - DOMAIN-SUFFIX,volcengine.com,DIRECT
+  - DOMAIN-SUFFIX,volcengineapi.com,DIRECT
+  - DOMAIN-SUFFIX,tongyi.com,DIRECT
+  - DOMAIN-SUFFIX,qwen.ai,DIRECT
+  - DOMAIN-SUFFIX,qwenlm.ai,DIRECT
+  - DOMAIN-SUFFIX,dashscope.aliyuncs.com,DIRECT
+  - DOMAIN-SUFFIX,zhipuai.cn,DIRECT
+  - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
+  - DOMAIN-SUFFIX,chatglm.cn,DIRECT
+  - DOMAIN-SUFFIX,z.ai,DIRECT
+  - DOMAIN-SUFFIX,baichuan-ai.com,DIRECT
+  - DOMAIN-SUFFIX,minimax.chat,DIRECT
+  - DOMAIN-SUFFIX,minimax.io,DIRECT
+  - DOMAIN-SUFFIX,hailuoai.com,DIRECT
+  - DOMAIN-SUFFIX,stepfun.com,DIRECT
+  - DOMAIN-SUFFIX,stepchat.cn,DIRECT
+  - DOMAIN-SUFFIX,01.ai,DIRECT
+  - DOMAIN-SUFFIX,metaso.cn,DIRECT
+  - DOMAIN-SUFFIX,siliconflow.cn,DIRECT
+  - DOMAIN-SUFFIX,modelscope.cn,DIRECT
+  - DOMAIN-SUFFIX,sparkdesk.cn,DIRECT
+  - DOMAIN-SUFFIX,xfyun.cn,DIRECT
+  - DOMAIN-SUFFIX,sensetime.com,DIRECT
+  - DOMAIN-SUFFIX,sensenova.cn,DIRECT
+  - DOMAIN,yuanbao.tencent.com,DIRECT
+  - DOMAIN,hunyuan.tencent.com,DIRECT
+  - DOMAIN-SUFFIX,baidu.com,DIRECT
+  - DOMAIN-SUFFIX,happycapy.ai,🤖 智能
+  - DOMAIN-SUFFIX,gemini.google.com,🤖 智能
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 智能
+  - DOMAIN-SUFFIX,aistudio.google.com,🤖 智能
+  - DOMAIN-SUFFIX,copilot.microsoft.com,🤖 智能
+  - DOMAIN-SUFFIX,api.anthropic.com,🤖 智能
+  - DOMAIN-SUFFIX,windsurf.ai,🤖 智能
+  - DOMAIN-SUFFIX,codeium.com,🤖 智能
+  - DOMAIN-SUFFIX,codeiumdata.com,🤖 智能
+  - DOMAIN-SUFFIX,zed.dev,🤖 智能
+  - DOMAIN-SUFFIX,trypear.ai,🤖 智能
+  - DOMAIN-SUFFIX,voideditor.com,🤖 智能
+  - DOMAIN-SUFFIX,continue.dev,🤖 智能
+  - DOMAIN-SUFFIX,tabnine.com,🤖 智能
+  - DOMAIN-SUFFIX,cursor.sh,🤖 智能
+  - DOMAIN-SUFFIX,cursor.com,🤖 智能
+  - DOMAIN-SUFFIX,cursorapi.com,🤖 智能
+  - DOMAIN-SUFFIX,openai.com,🤖 智能
+  - DOMAIN-SUFFIX,chatgpt.com,🤖 智能
+  - DOMAIN-SUFFIX,oaistatic.com,🤖 智能
+  - DOMAIN-SUFFIX,oaiusercontent.com,🤖 智能
+  - DOMAIN-SUFFIX,anthropic.com,🤖 智能
+  - DOMAIN-SUFFIX,claude.ai,🤖 智能
+  - DOMAIN-SUFFIX,claude.com,🤖 智能
+  - DOMAIN-SUFFIX,claudeusercontent.com,🤖 智能
+  - DOMAIN-SUFFIX,anthropicusercontent.com,🤖 智能
+  - DOMAIN-SUFFIX,grok.com,🤖 智能
+  - DOMAIN-SUFFIX,x.ai,🤖 智能
+  - DOMAIN-SUFFIX,grokipedia.com,🤖 智能
+  - DOMAIN-SUFFIX,chat.com,🤖 智能
+  - DOMAIN-SUFFIX,ai.com,🤖 智能
+  - DOMAIN-SUFFIX,sora.com,🤖 智能
+  - DOMAIN-SUFFIX,notebooklm.google.com,🤖 智能
+  - DOMAIN-SUFFIX,bard.google.com,🤖 智能
+  - DOMAIN-SUFFIX,makersuite.google.com,🤖 智能
+  - DOMAIN-SUFFIX,meta.ai,🤖 智能
+  - DOMAIN,imagine.meta.com,🤖 智能
+  - DOMAIN-SUFFIX,factory.ai,🤖 智能
+  - DOMAIN-SUFFIX,factory-ai.com,🤖 智能
+  - DOMAIN-SUFFIX,opencode.ai,🤖 智能
+  - DOMAIN-SUFFIX,githubcopilot.com,🤖 智能
+  - DOMAIN-SUFFIX,groq.com,🤖 智能
+  - DOMAIN-SUFFIX,perplexity.ai,🤖 智能
+  - DOMAIN-SUFFIX,openrouter.ai,🤖 智能
+  - DOMAIN-SUFFIX,mistral.ai,🤖 智能
+  - DOMAIN-SUFFIX,together.xyz,🤖 智能
+  - DOMAIN-SUFFIX,cohere.ai,🤖 智能
+  - DOMAIN-SUFFIX,replicate.com,🤖 智能
+  - DOMAIN-SUFFIX,huggingface.co,🤖 智能
+  - DOMAIN-SUFFIX,huggingface.com,🤖 智能
+  - DOMAIN-SUFFIX,hf.co,🤖 智能
+  - DOMAIN-SUFFIX,poe.com,🤖 智能
+  - DOMAIN-SUFFIX,character.ai,🤖 智能
+  - DOMAIN-SUFFIX,you.com,🤖 智能
+  - DOMAIN-SUFFIX,phind.com,🤖 智能
+  - DOMAIN-SUFFIX,manus.im,🤖 智能
+  - DOMAIN-SUFFIX,genspark.ai,🤖 智能
+  - DOMAIN-SUFFIX,fal.ai,🤖 智能
+  - DOMAIN-SUFFIX,v0.dev,🤖 智能
+  - DOMAIN-SUFFIX,supermaven.com,🤖 智能
+  - DOMAIN-SUFFIX,midjourney.com,🤖 智能
+  - DOMAIN-SUFFIX,ideogram.ai,🤖 智能
+  - DOMAIN-SUFFIX,krea.ai,🤖 智能
+  - DOMAIN-SUFFIX,runwayml.com,🤖 智能
+  - DOMAIN-SUFFIX,luma.ai,🤖 智能
+  - DOMAIN-SUFFIX,elevenlabs.io,🤖 智能
+  - DOMAIN-SUFFIX,suno.com,🤖 智能
+  - DOMAIN-SUFFIX,udio.com,🤖 智能
+  - DOMAIN,polymarket-upload.s3.us-east-2.amazonaws.com,🎯 Polymarket
+  - DOMAIN,polymarket-next-assets.s3.amazonaws.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,polymarket.dev,🎯 Polymarket
+  - DOMAIN-SUFFIX,polymarket.sh,🎯 Polymarket
+  - DOMAIN-SUFFIX,polymarket.us,🎯 Polymarket
+  - DOMAIN-SUFFIX,magic.link,🎯 Polymarket
+  - DOMAIN-SUFFIX,magiclabs.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,customer.io,🎯 Polymarket
+  - DOMAIN-SUFFIX,amplitude.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,appsflyersdk.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,reddit.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,redditstatic.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,tiktok.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,tiktokw.us,🎯 Polymarket
+  - DOMAIN-SUFFIX,facebook.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,facebook.net,🎯 Polymarket
+  - DOMAIN-SUFFIX,platform.grcv.io,🎯 Polymarket
+  - DOMAIN-SUFFIX,grid.gg,🎯 Polymarket
+  - DOMAIN-SUFFIX,browser-intake-datadoghq.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,browser-intake-datadoghq.eu,🎯 Polymarket
+  - DOMAIN-SUFFIX,polymarket-video-ea81y.b-cdn.net,🎯 Polymarket
+  - DOMAIN-SUFFIX,walletconnect.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,walletconnect.org,🎯 Polymarket
+  - DOMAIN-SUFFIX,web3modal.org,🎯 Polymarket
+  - DOMAIN-SUFFIX,alchemy.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,alchemyapi.io,🎯 Polymarket
+  - DOMAIN-SUFFIX,polygon-rpc.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,pusher.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,moonpay.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,fun.xyz,🎯 Polymarket
+  - DOMAIN-SUFFIX,walletlink.org,🎯 Polymarket
+  - DOMAIN-SUFFIX,relay.link,🎯 Polymarket
+  - DOMAIN-SUFFIX,thirdweb.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,llamarpc.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,drpc.org,🎯 Polymarket
+  - DOMAIN-SUFFIX,publicnode.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,quiknode.pro,🎯 Polymarket
+  - DOMAIN-SUFFIX,base.org,🎯 Polymarket
+  - DOMAIN-SUFFIX,zksync.io,🎯 Polymarket
+  - DOMAIN-SUFFIX,daimo.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,amazonaws.com,🤖 智能
+  - DOMAIN-SUFFIX,awsapps.com,🤖 智能
+  - GEOSITE,openai,🤖 智能
+  - DOMAIN-SUFFIX,gemini.google,🔎 Google
+  - DOMAIN,youtubei.googleapis.com,🔴 YouTube
+  - DOMAIN-SUFFIX,google.com,🔎 Google
+  - DOMAIN-SUFFIX,google.com.hk,🔎 Google
+  - DOMAIN-SUFFIX,googleapis.com,🔎 Google
+  - DOMAIN-SUFFIX,gstatic.com,🔎 Google
+  - DOMAIN-SUFFIX,googleusercontent.com,🔎 Google
+  - DOMAIN-SUFFIX,gvt1.com,🔎 Google
+  - DOMAIN-SUFFIX,gvt2.com,🔎 Google
+  - DOMAIN-SUFFIX,gvt3.com,🔎 Google
+  - DOMAIN-SUFFIX,goog,🔎 Google
+  - DOMAIN-SUFFIX,google-analytics.com,🔎 Google
+  - DOMAIN-SUFFIX,doubleclick.net,🔎 Google
+  - DOMAIN-SUFFIX,googlesyndication.com,🔎 Google
+  - DOMAIN-SUFFIX,googletagmanager.com,🔎 Google
+  - DOMAIN-SUFFIX,googleadservices.com,🔎 Google
+  - DOMAIN-SUFFIX,1e100.net,🔎 Google
+  - DOMAIN-SUFFIX,googlezip.net,🔎 Google
+  - DOMAIN-SUFFIX,chrome.com,🔎 Google
+  - DOMAIN-SUFFIX,chromium.org,🔎 Google
+  - DOMAIN-SUFFIX,android.com,🔎 Google
+  - DOMAIN-SUFFIX,firebaseapp.com,🔎 Google
+  - DOMAIN-SUFFIX,firebasestorage.googleapis.com,🔎 Google
+  - DOMAIN-SUFFIX,ai.google.dev,🔎 Google
+  - DOMAIN-SUFFIX,labs.google,🔎 Google
+  - DOMAIN-SUFFIX,withgoogle.com,🔎 Google
+  - DOMAIN-SUFFIX,x.com,𝕏 X
+  - DOMAIN-SUFFIX,twitter.com,𝕏 X
+  - DOMAIN-SUFFIX,t.co,𝕏 X
+  - DOMAIN-SUFFIX,twimg.com,𝕏 X
+  - DOMAIN-KEYWORD,twitter,𝕏 X
+  - DOMAIN-SUFFIX,t.me,📱 媒体
+  - DOMAIN-KEYWORD,telegram,📱 媒体
+  - GEOSITE,telegram,📱 媒体
+  - IP-CIDR,91.108.4.0/22,📱 媒体,no-resolve
+  - IP-CIDR,91.108.8.0/22,📱 媒体,no-resolve
+  - IP-CIDR,91.108.12.0/22,📱 媒体,no-resolve
+  - IP-CIDR,91.108.16.0/22,📱 媒体,no-resolve
+  - IP-CIDR,91.108.56.0/22,📱 媒体,no-resolve
+  - IP-CIDR,149.154.160.0/20,📱 媒体,no-resolve
+  - DOMAIN-SUFFIX,discord.com,📱 媒体
+  - DOMAIN-SUFFIX,discordapp.com,📱 媒体
+  - DOMAIN-SUFFIX,discordapp.net,📱 媒体
+  - DOMAIN-SUFFIX,discord.gg,📱 媒体
+  - DOMAIN-SUFFIX,discord.media,📱 媒体
+  - DOMAIN,imap.gmail.com,🇺🇸 美国
+  - DOMAIN,smtp.gmail.com,🇺🇸 美国
+  - DOMAIN,gmail.com,🇺🇸 美国
+  - DOMAIN-SUFFIX,war.gov,🇺🇸 美国
+  - DOMAIN-SUFFIX,aaro.mil,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.com,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.co.uk,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.ie,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.eu,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.ca,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.com.au,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.com.hk,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.com.sg,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.co.jp,🇺🇸 美国
+  - DOMAIN-SUFFIX,interactivebrokers.co.in,🇺🇸 美国
+  - DOMAIN-SUFFIX,ibkr.com,🇺🇸 美国
+  - DOMAIN-SUFFIX,ibkr.info,🇺🇸 美国
+  - DOMAIN-SUFFIX,ibkrcampus.com,🇺🇸 美国
+  - DOMAIN-SUFFIX,ibkrguides.com,🇺🇸 美国
+  - DOMAIN-SUFFIX,webshare.io,🇺🇸 美国
+  - DOMAIN-SUFFIX,schwab.com,📈 美股交易
+  - DOMAIN-SUFFIX,schwabplan.com,📈 美股交易
+  - DOMAIN-SUFFIX,tdameritrade.com,📈 美股交易
+  - DOMAIN-SUFFIX,thinkorswim.com,📈 美股交易
+  - DOMAIN-SUFFIX,fidelity.com,📈 美股交易
+  - DOMAIN-SUFFIX,fidelityinvestments.com,📈 美股交易
+  - DOMAIN-SUFFIX,webull.com,📈 美股交易
+  - DOMAIN-SUFFIX,webullfintech.com,📈 美股交易
+  - DOMAIN-SUFFIX,robinhood.com,📈 美股交易
+  - DOMAIN-SUFFIX,moomoo.com,📈 美股交易
+  - DOMAIN-SUFFIX,futunn.com,📈 美股交易
+  - DOMAIN-SUFFIX,futuhk.com,📈 美股交易
+  - DOMAIN-SUFFIX,itigerup.com,📈 美股交易
+  - DOMAIN-SUFFIX,tigersecurities.com,📈 美股交易
+  - DOMAIN-SUFFIX,tigerbrokers.com,📈 美股交易
+  - DOMAIN-SUFFIX,laohu8.com,📈 美股交易
+  - DOMAIN-SUFFIX,itiger.com,📈 美股交易
+  - DOMAIN-KEYWORD,firstrade,📈 美股交易
+  - DOMAIN-SUFFIX,etrade.com,📈 美股交易
+  - DOMAIN-SUFFIX,tradestation.com,📈 美股交易
+  - DOMAIN-SUFFIX,tastyworks.com,📈 美股交易
+  - DOMAIN-SUFFIX,tastytrade.com,📈 美股交易
+  - DOMAIN-SUFFIX,tastylive.com,📈 美股交易
+  - DOMAIN-SUFFIX,alpaca.markets,📈 美股交易
+  - DOMAIN-SUFFIX,ally.com,📈 美股交易
+  - DOMAIN-SUFFIX,sofi.com,📈 美股交易
+  - DOMAIN-SUFFIX,public.com,📈 美股交易
+  - DOMAIN-SUFFIX,merrilledge.com,📈 美股交易
+  - DOMAIN-SUFFIX,ml.com,📈 美股交易
+  - DOMAIN-SUFFIX,vanguard.com,📈 美股交易
+  - DOMAIN-SUFFIX,degiro.com,📈 美股交易
+  - DOMAIN-SUFFIX,tradezero.co,📈 美股交易
+  - DOMAIN-SUFFIX,lightspeed.com,📈 美股交易
+  - DOMAIN-SUFFIX,lucidtrading.com,📈 美股交易
+  - DOMAIN-SUFFIX,topstep.com,📈 美股交易
+  - DOMAIN-SUFFIX,topstepx.com,📈 美股交易
+  - DOMAIN-SUFFIX,apextraderfunding.com,📈 美股交易
+  - DOMAIN-SUFFIX,bulenox.com,📈 美股交易
+  - DOMAIN-SUFFIX,myfundedfutures.com,📈 美股交易
+  - DOMAIN-SUFFIX,takeprofittrader.com,📈 美股交易
+  - DOMAIN-SUFFIX,elitetraderfunding.com,📈 美股交易
+  - DOMAIN-SUFFIX,earn2trade.com,📈 美股交易
+  - DOMAIN-SUFFIX,oneuptrader.com,📈 美股交易
+  - DOMAIN-SUFFIX,speeduptrader.com,📈 美股交易
+  - DOMAIN-SUFFIX,uprofit.com,📈 美股交易
+  - DOMAIN-SUFFIX,leelootrading.com,📈 美股交易
+  - DOMAIN-SUFFIX,thefundedtraderprogram.com,📈 美股交易
+  - DOMAIN-SUFFIX,tradeify.com,📈 美股交易
+  - DOMAIN-SUFFIX,fundednext.com,📈 美股交易
+  - DOMAIN-SUFFIX,fasttracktrading.com,📈 美股交易
+  - DOMAIN-SUFFIX,tictrader.com,📈 美股交易
+  - DOMAIN-SUFFIX,tradingview.com,📈 美股交易
+  - DOMAIN-SUFFIX,tradovate.com,📈 美股交易
+  - DOMAIN-SUFFIX,tradovateapi.com,📈 美股交易
+  - DOMAIN-SUFFIX,ninjatrader.com,📈 美股交易
+  - DOMAIN-SUFFIX,ninjatraderbrokerage.com,📈 美股交易
+  - DOMAIN-SUFFIX,crosstrade.io,📈 美股交易
+  - DOMAIN-KEYWORD,rithmic,📈 美股交易
+  - DOMAIN-SUFFIX,sierrachart.com,📈 美股交易
+  - DOMAIN-SUFFIX,quantower.com,📈 美股交易
+  - DOMAIN-SUFFIX,jigsawtrading.com,📈 美股交易
+  - DOMAIN-SUFFIX,atas.net,📈 美股交易
+  - DOMAIN-SUFFIX,orderflowtrading.com,📈 美股交易
+  - DOMAIN-SUFFIX,bookmap.com,📈 美股交易
+  - DOMAIN-SUFFIX,motivewave.com,📈 美股交易
+  - DOMAIN-SUFFIX,multicharts.com,📈 美股交易
+  - DOMAIN-SUFFIX,volsage.com,📈 美股交易
+  - DOMAIN-SUFFIX,projectx.com,📈 美股交易
+  - DOMAIN-SUFFIX,pickmytrade.com,📈 美股交易
+  - DOMAIN-SUFFIX,traderpost.io,📈 美股交易
+  - DOMAIN-SUFFIX,cmegroup.com,📈 美股交易
+  - DOMAIN-SUFFIX,cme.com,📈 美股交易
+  - DOMAIN-SUFFIX,cboe.com,📈 美股交易
+  - DOMAIN-SUFFIX,nasdaq.com,📈 美股交易
+  - DOMAIN-SUFFIX,nyse.com,📈 美股交易
+  - DOMAIN-SUFFIX,ice.com,📈 美股交易
+  - DOMAIN-SUFFIX,finra.org,📈 美股交易
+  - DOMAIN-SUFFIX,sec.gov,📈 美股交易
+  - DOMAIN-SUFFIX,cftc.gov,📈 美股交易
+  - DOMAIN-SUFFIX,sipc.org,📈 美股交易
+  - DOMAIN-SUFFIX,dtcc.com,📈 美股交易
+  - DOMAIN-SUFFIX,theice.com,📈 美股交易
+  - DOMAIN-SUFFIX,barchart.com,📈 美股交易
+  - DOMAIN-SUFFIX,investing.com,📈 美股交易
+  - DOMAIN-SUFFIX,stockcharts.com,📈 美股交易
+  - DOMAIN-SUFFIX,finviz.com,📈 美股交易
+  - DOMAIN-SUFFIX,benzinga.com,📈 美股交易
+  - DOMAIN-SUFFIX,seekingalpha.com,📈 美股交易
+  - DOMAIN-SUFFIX,marketwatch.com,📈 美股交易
+  - DOMAIN-SUFFIX,wsj.com,📈 美股交易
+  - DOMAIN-SUFFIX,bloomberg.com,📈 美股交易
+  - DOMAIN-SUFFIX,reuters.com,📈 美股交易
+  - DOMAIN-SUFFIX,data.nasdaq.com,📈 美股交易
+  - DOMAIN-SUFFIX,quandl.com,📈 美股交易
+  - DOMAIN-SUFFIX,tradingeconomics.com,📈 美股交易
+  - DOMAIN-SUFFIX,macrotrends.net,📈 美股交易
+  - DOMAIN-SUFFIX,tipranks.com,📈 美股交易
+  - DOMAIN-SUFFIX,zacks.com,📈 美股交易
+  - DOMAIN-SUFFIX,thestreet.com,📈 美股交易
+  - DOMAIN-SUFFIX,morningstar.com,📈 美股交易
+  - DOMAIN-SUFFIX,fool.com,📈 美股交易
+  - DOMAIN-SUFFIX,cnbc.com,📈 美股交易
+  - DOMAIN-SUFFIX,barrons.com,📈 美股交易
+  - DOMAIN-SUFFIX,ft.com,📈 美股交易
+  - DOMAIN-SUFFIX,earningswhispers.com,📈 美股交易
+  - DOMAIN-SUFFIX,briefing.com,📈 美股交易
+  - DOMAIN-SUFFIX,estimize.com,📈 美股交易
+  - DOMAIN-SUFFIX,wallstreetzen.com,📈 美股交易
+  - DOMAIN-SUFFIX,openinsider.com,📈 美股交易
+  - DOMAIN-SUFFIX,unusualwhales.com,📈 美股交易
+  - DOMAIN-SUFFIX,flowalgo.com,📈 美股交易
+  - DOMAIN-SUFFIX,optionsstrat.com,📈 美股交易
+  - DOMAIN-SUFFIX,marketchameleon.com,📈 美股交易
+  - IP-CIDR,38.79.0.80/28,📈 美股交易,no-resolve
+  - IP-CIDR,38.65.202.192/27,📈 美股交易,no-resolve
+  - IP-CIDR,38.98.144.224/27,📈 美股交易,no-resolve
+  - IP-CIDR,184.105.22.224/27,📈 美股交易,no-resolve
+  - IP-CIDR,216.57.156.160/28,📈 美股交易,no-resolve
+  - IP-CIDR,130.117.187.64/28,📈 美股交易,no-resolve
+  - IP-CIDR,184.104.190.16/28,📈 美股交易,no-resolve
+  - IP-CIDR,38.65.210.64/28,📈 美股交易,no-resolve
+  - IP-CIDR,69.166.6.224/28,📈 美股交易,no-resolve
+  - IP-CIDR,36.255.76.0/24,📈 美股交易,no-resolve
+  - DOMAIN-KEYWORD,binance,🪙 币圈交易
+  - DOMAIN-SUFFIX,binance.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,binance.us,🪙 币圈交易
+  - DOMAIN-SUFFIX,binance.info,🪙 币圈交易
+  - DOMAIN-SUFFIX,binance.me,🪙 币圈交易
+  - DOMAIN-SUFFIX,binance.cloud,🪙 币圈交易
+  - DOMAIN-SUFFIX,binancecnt.com,🪙 币圈交易
+  - DOMAIN-KEYWORD,okx,🪙 币圈交易
+  - DOMAIN-SUFFIX,okx.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,okx-dns.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,oklink.com,🪙 币圈交易
+  - DOMAIN-KEYWORD,bybit,🪙 币圈交易
+  - DOMAIN-SUFFIX,bybit.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bybitglobal.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bybit.cloud,🪙 币圈交易
+  - DOMAIN-KEYWORD,bytick,🪙 币圈交易
+  - DOMAIN-SUFFIX,bytick.com,🪙 币圈交易
+  - DOMAIN-KEYWORD,kucoin,🪙 币圈交易
+  - DOMAIN-SUFFIX,kucoin.com,🪙 币圈交易
+  - DOMAIN-KEYWORD,bitget,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitget.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitgetapp.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,mexc.com,🪙 币圈交易
+  - DOMAIN-KEYWORD,huobi,🪙 币圈交易
+  - DOMAIN-SUFFIX,huobi.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,htx.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,crypto.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,crypto.org,🪙 币圈交易
+  - DOMAIN-KEYWORD,gateio,🪙 币圈交易
+  - DOMAIN-SUFFIX,gate.io,🪙 币圈交易
+  - DOMAIN-KEYWORD,bitfinex,🪙 币圈交易
+  - DOMAIN-KEYWORD,kraken,🪙 币圈交易
+  - DOMAIN-KEYWORD,coinbase,🪙 币圈交易
+  - DOMAIN-KEYWORD,deribit,🪙 币圈交易
+  - DOMAIN-KEYWORD,pionex,🪙 币圈交易
+  - DOMAIN-SUFFIX,coinbase.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitfinex.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitstamp.net,🪙 币圈交易
+  - DOMAIN-SUFFIX,kraken.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,gemini.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,poloniex.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bittrex.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitmex.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitflyer.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitflyer.jp,🪙 币圈交易
+  - DOMAIN-SUFFIX,bithumb.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,coincheck.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,coinone.co.kr,🪙 币圈交易
+  - DOMAIN-SUFFIX,coinonecore.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,coinonecorp.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,korbit.co.kr,🪙 币圈交易
+  - DOMAIN-SUFFIX,liquid.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,cex.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitbank.cc,🪙 币圈交易
+  - DOMAIN-SUFFIX,bibox.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,ftx.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,gate.ac,🪙 币圈交易
+  - DOMAIN-SUFFIX,okex.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,hbabit.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,hbfile.net,🪙 币圈交易
+  - DOMAIN-SUFFIX,bnappzh.co,🪙 币圈交易
+  - DOMAIN-SUFFIX,bnappzh.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bnappzh.mobi,🪙 币圈交易
+  - DOMAIN-SUFFIX,bnbstatic.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bntrace.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,btcbox.co.jp,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitquick.co,🪙 币圈交易
+  - DOMAIN-SUFFIX,asproex.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,asproexapi.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,aex.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,coinowo.com,🪙 币圈交易
+  - DOMAIN-KEYWORD,dydx,🪙 币圈交易
+  - DOMAIN-KEYWORD,uniswap,🪙 币圈交易
+  - DOMAIN-KEYWORD,pancakeswap,🪙 币圈交易
+  - DOMAIN-SUFFIX,dydx.exchange,🪙 币圈交易
+  - DOMAIN-SUFFIX,1inch.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,aave.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,compound.finance,🪙 币圈交易
+  - DOMAIN-SUFFIX,makerdao.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,synthetix.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,sushi.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,pancakeswap.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,pancakeswap.finance,🪙 币圈交易
+  - DOMAIN-SUFFIX,raydium.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,sunswap.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,traderjoexyz.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,mdex.co,🪙 币圈交易
+  - DOMAIN-SUFFIX,mdex.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,mdex.me,🪙 币圈交易
+  - DOMAIN-SUFFIX,mdex.one,🪙 币圈交易
+  - DOMAIN-SUFFIX,polymarket.com,🎯 Polymarket
+  - DOMAIN-SUFFIX,coinmarketcap.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,coingecko.com,🪙 币圈交易
+  - DOMAIN,token-api.metaswap.codefi.network,🪙 币圈交易
+  - DOMAIN-SUFFIX,aicoin.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,cryptocompare.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,cryptoquant.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,cryptorank.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,glassnode.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,nansen.ai,🪙 币圈交易
+  - DOMAIN-SUFFIX,dextools.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,defillama.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,defipulse.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,defirate.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,defieye.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,debank.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,duneanalytics.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,tokenterminal.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,tokenview.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,coincodex.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,coincheckup.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,coinmetrics.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,cointrendz.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,tradeblock.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,thetie.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,intotheblock.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,viewbase.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,dovemetrics.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bytetree.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,cbeci.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,cryptofees.info,🪙 币圈交易
+  - DOMAIN-SUFFIX,cryptoslam.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,cryptoart.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,crypto51.app,🪙 币圈交易
+  - DOMAIN-SUFFIX,loanscan.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,dcabtc.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,dropsearn.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,earni.fi,🪙 币圈交易
+  - DOMAIN-SUFFIX,vfat.tools,🪙 币圈交易
+  - DOMAIN-SUFFIX,aimoon.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,apy999.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,icodrops.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,crunchbase.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,etherscan.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,etherscan.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bscscan.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,blockchain.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,blockchair.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bloks.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,tronscan.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,zkscan.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,heco-scan.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,hecochain.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,hecoview.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bsc.getblock.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,eosflare.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,eospark.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,eostracker.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,ethernodes.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitnodes.earn.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,ethgasstation.info,🪙 币圈交易
+  - DOMAIN-SUFFIX,watchtheburn.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,opensea.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,nftgo.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,nftscan.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,nftcalendar.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,nonfungible.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,makersplace.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,dappradar.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,dapp.review,🪙 币圈交易
+  - DOMAIN-SUFFIX,stateofthedapps.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,ethereum.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,ethereum.foundation,🪙 币圈交易
+  - DOMAIN-SUFFIX,ethereum.cn,🪙 币圈交易
+  - DOMAIN-SUFFIX,ethereum-magicians.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,ethereum.stackexchange.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,solana.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitcoin.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitcoin.it,🪙 币圈交易
+  - DOMAIN-SUFFIX,btc.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitcointalk.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitcoinmagazine.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitcoinity.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitcoinvisuals.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,eos.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,filecoin.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,dogecoin.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,arbitrum.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,optimism.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,avax.network,🪙 币圈交易
+  - DOMAIN-SUFFIX,boba.network,🪙 币圈交易
+  - DOMAIN-SUFFIX,poly.network,🪙 币圈交易
+  - DOMAIN-SUFFIX,tether.to,🪙 币圈交易
+  - DOMAIN-SUFFIX,wbtc.network,🪙 币圈交易
+  - DOMAIN-SUFFIX,thegraph.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,ipfs.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,flashbots.net,🪙 币圈交易
+  - DOMAIN-SUFFIX,parity.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,block.one,🪙 币圈交易
+  - DOMAIN-SUFFIX,devcon.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,vitalik.ca,🪙 币圈交易
+  - DOMAIN-KEYWORD,metamask,🪙 币圈交易
+  - DOMAIN-SUFFIX,phantom.app,🪙 币圈交易
+  - DOMAIN-SUFFIX,trustwalletapp.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,myetherwallet.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,token.im,🪙 币圈交易
+  - DOMAIN-SUFFIX,tokenpocket.pro,🪙 币圈交易
+  - DOMAIN-SUFFIX,tronlink.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,unisat.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,jaxx.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,fragment.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,coin.dance,🪙 币圈交易
+  - DOMAIN-SUFFIX,1ml.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bisq.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,bisq.network,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitsquare.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,localbitcoins.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,localbitcoinschain.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,paxful.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,bitderiv.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,chippay.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,ethermine.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,f2pool.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,poolin.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,ewapool.net,🪙 币圈交易
+  - DOMAIN-SUFFIX,masternodes.online,🪙 币圈交易
+  - DOMAIN-SUFFIX,digiconomist.net,🪙 币圈交易
+  - DOMAIN-SUFFIX,lightning.community,🪙 币圈交易
+  - DOMAIN-SUFFIX,lightning.engineering,🪙 币圈交易
+  - DOMAIN-SUFFIX,acinq.co,🪙 币圈交易
+  - DOMAIN-SUFFIX,docs.lotu.sh,🪙 币圈交易
+  - DOMAIN-SUFFIX,chainalysis.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,chainbroker.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,nyctale.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,ethfans.org,🪙 币圈交易
+  - DOMAIN-SUFFIX,zb.app,🪙 币圈交易
+  - DOMAIN-SUFFIX,zb.com,🪙 币圈交易
+  - DOMAIN-SUFFIX,zb.io,🪙 币圈交易
+  - DOMAIN-SUFFIX,zb.live,🪙 币圈交易
+  - DOMAIN-SUFFIX,metaquotes.net,📈 美股交易
+  - DOMAIN-KEYWORD,exness,📈 美股交易
+  - DOMAIN-KEYWORD,metatrader,📈 美股交易
+  - DOMAIN-KEYWORD,mql5,📈 美股交易
+  - DOMAIN-SUFFIX,ytimg.com,🔴 YouTube
+  - DOMAIN-KEYWORD,netflix,🎬 影音
+  - DOMAIN-SUFFIX,nflxvideo.net,🎬 影音
+  - DOMAIN-SUFFIX,nflxso.net,🎬 影音
+  - DOMAIN-SUFFIX,nflxext.com,🎬 影音
+  - DOMAIN-SUFFIX,disneyplus.com,🎬 影音
+  - DOMAIN-SUFFIX,disney.com,🎬 影音
+  - DOMAIN-SUFFIX,dssott.com,🎬 影音
+  - DOMAIN-SUFFIX,bamgrid.com,🎬 影音
+  - DOMAIN-SUFFIX,hbomax.com,🎬 影音
+  - DOMAIN-SUFFIX,max.com,🎬 影音
+  - DOMAIN-SUFFIX,hbo.com,🎬 影音
+  - DOMAIN-SUFFIX,hulu.com,🎬 影音
+  - DOMAIN-SUFFIX,huluim.com,🎬 影音
+  - DOMAIN-SUFFIX,scdn.co,🎬 影音
+  - DOMAIN-SUFFIX,spotifycdn.com,🎬 影音
+  - DOMAIN-SUFFIX,spotify.com,🎬 影音
+  - GEOSITE,google,🔎 Google
+  - DOMAIN-SUFFIX,github.com,🐙 GitHub
+  - DOMAIN-SUFFIX,githubusercontent.com,🐙 GitHub
+  - GEOSITE,github,🐙 GitHub
+  - GEOSITE,apple,⚡ 极速
+  - GEOSITE,microsoft,⚡ 极速
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,🌍 全球
+redir-port: 7892
+tproxy-port: 7895
+mixed-port: 7893
+secret: '123456'
+external-ui: /usr/share/openclash/ui
+external-ui-name: metacubexd
+external-ui-url: https://codeload.github.com/MetaCubeX/metacubexd/zip/refs/heads/gh-pages
+keep-alive-interval: 15
+keep-alive-idle: 180
+geox-url:
+  mmdb: https://testingcf.jsdelivr.net/gh/alecthw/mmdb_china_ip_list@release/lite/Country.mmdb
+  geoip: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat
+  geosite: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
+  asn: https://fastly.jsdelivr.net/gh/xishang0128/geoip@release/GeoLite2-ASN.mmdb
+tun:
+  enable: true
+  stack: mixed
+  device: utun
+  dns-hijack:
+    - any:53
+  endpoint-independent-nat: true
+  auto-route: true
+  auto-detect-interface: true
+  auto-redirect: true
+  strict-route: false
+  disable-icmp-forwarding: false
+ntp:
+  enable: true
+  server: time.apple.com
+  port: 123
+  interval: 30
+  write-to-system: true
+proxy-providers: {}
+find-process-mode: 'off'
